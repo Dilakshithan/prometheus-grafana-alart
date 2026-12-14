@@ -1,0 +1,15 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Credentials
+*.pem
+*.key
+.env
+terraform.tfvars
+
+# Terraform lock file should be committed
+!**/.terraform.lock.hcl

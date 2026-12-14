@@ -51,6 +51,20 @@ resource "aws_security_group" "monitoring" {
     protocol    = "tcp"
     cidr_blocks = [var.my_ip_cidr]
   }
+  ingress {
+    description = "Grafana dashboard from my IP"
+    from_port   = 9090
+    to_port     = 9090
+    protocol    = "tcp"
+    cidr_blocks = [var.my_ip_cidr]
+  }
+  ingress {
+    description = "Grafana dashboard from my IP"
+    from_port   = 9093
+    to_port     = 9093
+    protocol    = "tcp"
+    cidr_blocks = [var.my_ip_cidr]
+  }
 
   egress {
     from_port   = 0

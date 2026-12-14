@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -euxo pipefail
+set -euo pipefail
 
 apt-get update -y
 apt-get install -y docker.io docker-compose-v2
@@ -26,7 +26,7 @@ printf '%s' "${alertmanager_config_b64}" | base64 -d \
 printf '%s' "${grafana_datasource_b64}" | base64 -d \
   > /opt/monitoring/grafana/provisioning/datasources/prometheus.yml
 
-sed -i "s/APP_PRIVATE_IP_PLACEHOLDER/${app_private_ip}/g" \
+sed -i "s/APP_PRIVATE_IP_PLACEHOLDER/${app_private_ip}/g" \  #put correct private ip
   /opt/monitoring/prometheus/prometheus.yml
 
 cd /opt/monitoring
